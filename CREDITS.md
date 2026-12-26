@@ -139,5 +139,6 @@ Everything not listed here was made for this library and is under the Viral Publ
 | FLAT-L06D "FLAT" by Syd Mead | WON https://sketchfab.com/won1 | CC-BY-4.0: free for anything if you credit the maker | https://sketchfab.com/3d-models/flat-l06d-flat-by-syd-mead-64fab1166b3245e38204eb562f742f90 |
 | Сyberpunk Bridge (linked) | Ya https://sketchfab.com/Yarik16 | Free Standard (Sketchfab): free to download from the maker, files may not be shared again | https://sketchfab.com/3d-models/yberpunk-bridge-de84589f5f6d4950b54902dc68c7202a |
 | Rolex Datejust | Yevhen Artamonov https://sketchfab.com/YevhenArtamonov | CC-BY-4.0: free for anything if you credit the maker | https://sketchfab.com/3d-models/rolex-datejust-9ad3e4c91e91405d9fc526c8ef496d0e |
+| 3,285 models named "NVIDIA models": 0 here, the rest linked | SimReady Assets by NVIDIA https://huggingface.co/nvidia | CC-BY-4.0: free for anything, also in things you sell, if you credit NVIDIA https://creativecommons.org/licenses/by/4.0/ | https://huggingface.co/datasets/nvidia/simready-assets |
 
-Changes made: town pieces were cut up, shrunk and given new file formats. Models by other makers are unchanged.
+Changes made: NVIDIA preview pictures were made smaller; downloaded NVIDIA models were turned into .glb with smaller pictures, and the light versions have a simpler shape. Town pieces were cut up, shrunk and given new file formats. Models by other makers are unchanged.
