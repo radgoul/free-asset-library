@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free asset library</title>
+<meta name="description" content="Free 3D models, clothes, sounds and game art, with credits and licences.">
+<style>
+:root{--bg:#15181d;--panel:#1c2027;--card:#232831;--shelf:#2d333e;--line:#363d49;--text:#e8eaee;--dim:#a0a8b5;--hot:#ffc53d;--hot-ink:#2a1e00;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif;height:100vh;display:grid;grid-template:auto 1fr/230px 1fr;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+header{grid-column:1/-1;display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0;width:202px;flex:none}
+#q{flex:1;min-width:0;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+select,.btn{padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+a.btn{color:inherit;text-decoration:none}a.btn.main{color:var(--hot-ink)}.btn:hover{background:var(--shelf)}
+.btn.main{background:var(--hot);border-color:var(--hot);color:var(--hot-ink);font-weight:600}
+nav{overflow:auto;padding:12px 8px 30px;background:var(--panel);border-right:1px solid var(--line)}
+nav h2{font-size:13px;color:var(--dim);font-weight:600;margin:16px 8px 4px}
+nav h2:first-child{margin-top:0}
+nav button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;text-align:left;padding:5px 8px;border-radius:6px}
+nav button:hover{background:var(--card)}
+nav button[aria-pressed=true]{background:var(--shelf);box-shadow:inset 3px 0 var(--hot)}
+nav button span:last-child{color:var(--dim);font-variant-numeric:tabular-nums}
+nav button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{overflow:auto;padding:14px 16px 60px}
+#count{color:var(--dim);margin:0 0 10px;min-height:1.5em}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.card{border:1px solid transparent;border-radius:10px;background:var(--card);padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card:hover{border-color:var(--dim)}
+.pic{height:158px;background:var(--shelf);display:grid;place-items:center;color:var(--dim);overflow:hidden}
+.pic img,.pic video{width:100%;height:158px;object-fit:contain;display:block}
+.cap{padding:8px 10px 10px;min-width:0}
+.cap b{display:block;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100vh;max-height:none;width:min(720px,100vw);max-width:none;background:var(--panel);color:var(--text);border-left:1px solid var(--line)}
+dialog::backdrop{background:#0009}
+.top{position:sticky;top:0;z-index:2;background:var(--panel);display:flex;gap:10px;align-items:start;justify-content:space-between;padding:16px 20px 10px}
+.top h2{margin:0;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.top p{margin:2px 0 0;color:var(--dim)}
+.in{padding:0 20px 50px}
+#stage{position:relative;background:var(--shelf);border-radius:10px;height:380px;display:grid;place-items:center;overflow:hidden;color:var(--dim)}
+#stage img,#stage video{max-width:100%;max-height:380px;display:block}
+#stage canvas{display:block;touch-action:none}
+#stage .btn{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+h3{font-size:15px;margin:22px 0 6px}
+dl{display:grid;grid-template-columns:150px 1fr;margin:0;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+dt,dd{background:var(--panel);margin:0;padding:6px 10px;overflow-wrap:anywhere}
+dt{color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips>*{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--hot);color:var(--hot-ink);border-color:var(--hot)}
+.f{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.f div{flex:1;min-width:0}
+.f code{display:block;font:13px/1.4 Consolas,monospace;overflow-wrap:anywhere}
+.f small{color:var(--dim)}
+dd a{color:var(--hot)}details{margin-top:8px}summary{cursor:pointer;color:var(--dim)}
+audio{width:100%;margin:4px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--hot);color:var(--hot-ink);padding:10px 16px;border-radius:8px;font-weight:600;border:0;margin:0;inset:auto auto 20px 50%}
+@media(max-width:820px){body{grid-template:auto auto 1fr/1fr}h1{display:none}header{flex-wrap:wrap}#q{flex-basis:100%}nav{border-right:0;border-bottom:1px solid var(--line);max-height:26vh}dl{grid-template-columns:110px 1fr}}
+</style>
+<script type="importmap">{"imports":{"three":"./three/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>Free asset library</h1>
+  <input id="q" type="search" placeholder="Search, for example: rigged bonkler" aria-label="Search the assets" autofocus>
+  <select id="sort" aria-label="Sort by"><option value="best">Best match</option><option value="name">Name</option><option value="big">Biggest file</option><option value="tri">Most triangles</option><option value="light">Fewest triangles</option></select>
+  <a class="btn" id="everything" href="https://github.com/radgoul/free-asset-library">Get everything</a>
+</header>
+<nav id="side" aria-label="Filters"></nav>
+<main id="main"><p id="count" role="status"></p><div id="grid"></div></main>
+<dialog id="box" aria-labelledby="ttl"></dialog>
+<div id="toast" popover="manual"></div>
+<script type="module">
+const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), N=n=>Number(n).toLocaleString('en');
+const BIG='https://github.com/radgoul/free-asset-library/releases/download/', KINDS=['3D model','Game art','Picture','Screenshot','Video','Music','Sound','Build'];
+const PLURAL={'3D model':'3D models','Picture':'Pictures','Screenshot':'Screenshots','Video':'Videos','Sound':'Sounds','Build':'Builds'};
+const size=b=>b>1e9?(b/1e9).toFixed(1)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const metres=m=>m>=1?+m.toFixed(2)+' m':m>=.01?+(m*100).toFixed(1)+' cm':+(m*1000).toFixed(1)+' mm';
+const secs=s=>s>=60?Math.floor(s/60)+' min '+Math.round(s%60)+' s':s+' s';
+let all=[], hits=[], shown=0, F={kind:'',group:'',rig:false,clip:false}, stamp=0;
+
+async function load(){
+  const d=await (await fetch('list.json')).json(); all=d;
+  for(const a of all) a.s=[a.title,a.slot,a.tags,a.group,a.kind,a.about,a.wearing,a.author,(a.clips||[]).join(' '),a.rig?'rigged':'',a.clips?.length?'animated':'',a.ext.join(' ')].join(' ').toLowerCase(), a.t=(a.title+' '+(a.tags||'')).toLowerCase();
+  draw();
+}
+function match(a,skip){return (skip=='kind'||!F.kind||a.kind==F.kind)&&(skip=='group'||!F.group||a.group==F.group)&&(!F.rig||a.rig)&&(!F.clip||a.clips?.length)}
+function draw(){
+  const w=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean), found=all.filter(a=>w.every(x=>a.s.includes(x)));
+  hits=found.filter(a=>match(a));
+  const by=$('#sort').value, score=a=>(w.length&&w.every(x=>a.t.includes(x))?0:10)+(w.length&&a.title.toLowerCase().startsWith(w[0])?0:5)+KINDS.indexOf(a.kind)/10;
+  const S={best:(a,b)=>a._-b._,name:(a,b)=>a.title.localeCompare(b.title,'en',{numeric:true}),big:(a,b)=>b.bytes-a.bytes,tri:(a,b)=>(b.tri||0)-(a.tri||0),light:(a,b)=>(a.tri||1e12)-(b.tri||1e12)};
+  if(by=='best') for(const a of hits) a._=score(a);
+  hits.sort(S[by]); shown=0; $('#grid').innerHTML=''; $('#main').scrollTop=0;
+  $('#count').textContent=hits.length?N(hits.length)+(hits.length==1?' asset':' assets'):all.length?'Nothing matches. Try fewer words, or clear a filter on the left.':'Loading';
+  more(); side(found);
+}
+function line(a){
+  if(a.kind=='3D model') return a.tri?N(a.tri)+' triangles'+(a.rig?', rigged':''):a.ext.join(', ');
+  return a.kind+', '+a.group;
+}
+function more(){
+  const part=hits.slice(shown,shown+90); shown+=part.length;
+  $('#grid').insertAdjacentHTML('beforeend',part.map(a=>`<button class="card" data-id="${E(a.id)}" title="${E(a.title)}"><span class="pic">${a.pic?`<img loading="lazy" alt="" src="pics/${encodeURIComponent(a.id)}.webp">`:'.'+E(a.ext[0])}</span><span class="cap"><b>${E(a.title)}</b><small>${E(line(a))}</small></span></button>`).join(''));
+}
+$('#main').addEventListener('scroll',e=>{const m=e.target;if(m.scrollTop+m.clientHeight>m.scrollHeight-900&&shown<hits.length)more()});
+$('#grid').addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.replaceWith('No preview')},true);
+function side(found){
+  const n=(f,k)=>{const c={};for(const a of found)if(match(a,f))c[a[k]]=(c[a[k]]||0)+1;return c};
+  const b=(f,v,t,c)=>`<button data-f="${f}" data-v="${E(v)}" aria-pressed="${F[f]===v}" title="${E(t)}"><span>${E(t)}</span><span>${N(c||0)}</span></button>`;
+  const k=n('kind','kind'),p=n('group','group');
+  $('#side').innerHTML='<h2>Type</h2>'+KINDS.filter(x=>k[x]||F.kind==x).map(x=>b('kind',x,PLURAL[x]||x,k[x])).join('')
+   +'<h2>3D models that are</h2>'+b('rig',true,'Rigged',found.filter(a=>match(a)&&a.rig).length)+b('clip',true,'Animated',found.filter(a=>match(a)&&a.clips?.length).length)
+   +'<h2>Collection</h2>'+Object.entries(p).sort((x,y)=>y[1]-x[1]).map(([x,c])=>b('group',x,x,c)).join('');
+}
+$('#side').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;if(f=='rig'||f=='clip')F[f]=!F[f];else F[f]=F[f]==b.dataset.v?'':b.dataset.v;const y=$('#side').scrollTop;draw();$('#side').scrollTop=y;[...$('#side').querySelectorAll('button')].find(x=>x.dataset.f==f&&x.dataset.v==b.dataset.v)?.focus()};
+let wait;$('#q').oninput=()=>{clearTimeout(wait);wait=setTimeout(draw,120)};$('#sort').onchange=draw;
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)};
+
+// ---------------------------------------------------------------- one asset
+const box=$('#box'); let cur, stop;
+box.addEventListener('close',()=>{if(box.open)return; stop?.();stop=null;box.innerHTML='';history.replaceState(0,'',' '.trim()||location.pathname)});
+box.onclick=e=>{if(e.target==box)box.close()};
+const row=(k,v)=>v||v===0?`<dt>${E(k)}</dt><dd>${E(v)}</dd>`:'';
+const list=(t,a)=>a?.length?`<details><summary>${E(t)} (${a.length})</summary><div class="chips" style="margin-top:8px">${a.map(x=>`<span>${E(x)}</span>`).join('')}</div></details>`:'';
+const M3=/\.(glb|gltf|vrm|fbx|obj|stl)$/i;
+function weight(t){return t<=20000?'Light, fine for games':t<=110000?'Medium, fine for a main character':t<=300000?'Heavy, use sparingly in games':'Too heavy for most games, shrink a copy first'}
+function model(d,lite){
+  const s=d.size_m;
+  return `<dl>${row('Size',s?`${metres(s.tall)} tall, ${metres(s.wide)} wide, ${metres(s.deep)} deep`:'')}${row('Triangles',d.triangles!=null?N(d.triangles):'')}${row('In a game',d.triangles?lite&&d.triangles>110000?`Heavy. Use the lighter ${lite} instead`:weight(d.triangles):'')}${row('Vertices',d.vertices?N(d.vertices):'')}
+  ${row('Rigged',d.rigged==null?'':d.rigged?`Yes, ${d.bones} bones`:'No skeleton')}${row('Animations',d.clips?d.clips.length?d.clips.map(c=>`${c.name} (${secs(c.seconds)})`).join(', '):'None':'')}${row('Face shapes',d.expressions?.length?d.expressions.join(', '):'')}
+  ${row('Separate meshes',d.meshes)}${row('Materials',d.materials?.length?`${d.materials.length}: ${d.materials.join(', ')}`:'')}${row('Surface',d.surface?.join(', '))}${row('Textures',d.textures?.length?d.textures.map(t=>`${t.name} (${t.w?t.w+' x '+t.h:'size unknown'}${t.type?', '+t.type:''})`).join(', '):'')}
+  ${row('Exported with',d.made_with)}${row('Licence in file',d.copyright)}${d.vrm?Object.entries(d.vrm).filter(([k,v])=>k!='expressions'&&v).map(([k,v])=>row(k=='version'?'VTuber format':'VTuber '+k,v)).join('')+row('VTuber expressions',d.vrm.expressions?.join(', ')):''}</dl>${list('Bone names',d.bone_names)}`;
+}
+function small(d){const p=[size(d.bytes)];if(d.triangles)p.push(N(d.triangles)+' triangles');if(d.w)p.push(`${d.w} x ${d.h}`+(d.frames>1?`, ${d.frames} frames`:'')+(d.see_through?', see-through':''));if(d.seconds)p.push(secs(d.seconds));if(d.rate)p.push(`${N(d.rate)} Hz, ${d.channels==2?'stereo':'mono'}`);if(d.problem)p.push('could not be read: '+d.problem);return p.join(' · ')}
+async function open(id){
+  const r=await fetch('info/'+encodeURIComponent(id)+'.json'); if(!r.ok) return toast('That asset is no longer in the list');
+  const a=cur=await r.json(), D=a.detail, url=i=>D[i].path.startsWith('release:')?BIG+D[i].path.slice(8).split('/').map(encodeURIComponent).join('/'):D[i].path.split('/').map(encodeURIComponent).join('/'), at=re=>D.findIndex(d=>re.test(d.path)), m=D.findIndex(d=>M3.test(d.path)), live=D.map((d,i)=>i).filter(i=>/\.(glb|vrm)$/i.test(D[i].path)&&!D[i].path.startsWith('release:'));
+  const lite=all.find(x=>x.id==id), vid=at(/\.(mp4|webm|mov|mkv)$/i), pic=at(/\.(gif)$/i)>=0?at(/\.gif$/i):at(/\.(png|jpe?g|webp)$/i), snd=D.map((d,i)=>i).filter(i=>/\.(wav|mp3|ogg|flac)$/i.test(D[i].path));
+  let stage=vid>=0?`<video controls preload="metadata" src="${url(vid)}"></video>`:a.kind!='3D model'&&pic>=0?`<img alt="${E(a.title)}" src="${url(pic)}">`:lite?.pic?`<img alt="${E(a.title)}" src="pics/${encodeURIComponent(id)}.webp">`:snd.length?'':'No preview';
+  if(live.length) stage+=`<button class="btn main" id="spin">View in 3D</button>`;
+  const others=D.map((d,i)=>i).filter(i=>i!=m&&M3.test(D[i].path)&&D[i].triangles);
+  box.innerHTML=`<div class="top"><div><h2 id="ttl">${E(a.title)}</h2><p>${E(a.kind)} · ${E(a.group)}</p></div><button class="btn" id="shut">Close</button></div><div class="in">
+  ${stage?`<div id="stage">${stage}</div>`:''}<div id="clips" class="chips" style="margin-top:10px"></div>
+  ${snd.slice(0,12).map(i=>`<small>${E(D[i].path.split('/').pop())}</small><audio controls preload="none" src="${url(i)}"></audio>`).join('')}
+  <div class="row">${D.length?`<a class="btn main" download href="${E(url(0))}">Download${D.length>1?' '+E(D[0].path.split(/[/:]/).pop()):''}</a>`:`<a class="btn main" href="${E(a.source)}" rel="noopener" target="_blank">Get it free from the maker</a>`}<button class="btn" id="copy">Copy for an AI</button></div>
+  ${a.about?`<p>${E(a.about)}</p>`:''}
+  <dl>${row('Licence',a.use)}${a.licUrl?`<dt>Licence text</dt><dd><a href="${E(a.licUrl)}" rel="noopener" target="_blank">${E(a.licUrl)}</a></dd>`:''}${a.author?`<dt>Made by</dt><dd>${a.authorUrl?`<a href="${E(a.authorUrl)}" rel="noopener" target="_blank">${E(a.author)}</a>`:E(a.author)}</dd>`:''}${a.source?`<dt>Source</dt><dd><a href="${E(a.source)}" rel="noopener" target="_blank">${E(a.source)}</a></dd>`:''}${row('Trait type',a.slot)}${row('Wearing',a.wearing)}${row('Total size',a.bytes?size(a.bytes):'')}</dl>
+  ${m>=0?`<h3>Model details${D.length>1?' ('+E(D[m].path.split('/').pop())+')':''}</h3>${D[m].problem?`<p>This file could not be read: ${E(D[m].problem)}</p>`:model(D[m],D.find((d,i)=>i!=m&&/_game\.\w+$/.test(d.path))?.path.split('/').pop())}`:''}
+  ${others.map(i=>`<details><summary>Details of ${E(D[i].path.split('/').pop())}</summary><div style="margin-top:8px">${model(D[i])}</div></details>`).join('')}
+  ${D.length?'<h3>Files</h3>':''}${D.map((d,i)=>`<div class="f"><div><code>${E(d.path.split(/[/:]/).pop())}</code><small>${E(small(d))}</small></div><a class="btn" download href="${E(url(i))}">Download</a></div>`).join('')}</div>`;
+  if(!box.open) box.showModal(); box.scrollTop=0; history.replaceState(0,'','#'+encodeURIComponent(id));
+  $('#shut').onclick=()=>box.close();
+  $('#copy').onclick=async()=>{const d=D[m]||{},f=[];if(d.triangles)f.push(N(d.triangles)+' triangles');if(d.rigged)f.push(`rigged, ${d.bones} bones`);if(d.size_m)f.push(metres(d.size_m.tall)+' tall');if(d.clips?.length)f.push('animations: '+d.clips.map(c=>c.name).join(', '));
+    const t=`Use the free asset "${a.title}" (${a.kind.toLowerCase()}).\nDownload:\n${D.slice(0,8).map((d,i)=>new URL(url(i),location.href).href).join('\n')||a.source}\n${f.length?'Details: '+f.join('; ')+'\n':''}${a.about?'About: '+a.about+'\n':''}Licence: ${a.use}${a.author?'\nCredit: '+a.author+' '+a.source:''}`;
+    try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into any AI chat.')}catch{toast('The browser blocked copying')}};
+  if(live.length) $('#spin').onclick=()=>view(live.map(i=>[D[i].path.split('/').pop(),url(i),D[i].bytes]));
+}
+async function view(files,n=0){
+  stop?.(); const st=$('#stage'), [name,src,bytes]=files[n]; st.innerHTML=`Loading ${E(name)} (${size(bytes)})`; $('#clips').innerHTML='';
+  try{
+    const T=await import('three'),{GLTFLoader}=await import('./three/GLTFLoader.js'),{OrbitControls}=await import('./three/OrbitControls.js'); let dead=false,raf; stop=()=>dead=true;
+    const g=await new GLTFLoader().loadAsync(src); if(dead||!st.isConnected) return;
+    const r=new T.WebGLRenderer({antialias:true,alpha:true}),W=st.clientWidth,H=st.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setSize(W,H);
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,W/H,.01,1000); sc.add(new T.HemisphereLight(0xffffff,0x8890a0,2.4)); const l=new T.DirectionalLight(0xffffff,2.2); l.position.set(-2,4,5); sc.add(l,g.scene);
+    if(g.userData.gltfExtensions?.VRM) g.scene.rotation.y=Math.PI; g.scene.updateMatrixWorld(true);
+    const b=new T.Box3().setFromObject(g.scene,true),c=b.getCenter(new T.Vector3()),R=b.getSize(new T.Vector3()).length()/2||1; cam.near=R/100;cam.far=R*30;cam.updateProjectionMatrix(); cam.position.set(c.x+R*1.3,c.y+R*.7,c.z+R*3);
+    const o=new OrbitControls(cam,r.domElement); o.target.copy(c); o.enableDamping=true; o.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches; o.autoRotateSpeed=1.5; o.addEventListener('start',()=>o.autoRotate=false);
+    st.innerHTML=''; st.append(r.domElement); const mix=new T.AnimationMixer(g.scene); let last=performance.now();
+    (function tick(now){if(dead)return;raf=requestAnimationFrame(tick);const t=now||last;mix.update(Math.min(.1,(t-last)/1000));last=t;o.update();r.render(sc,cam)})();
+    stop=()=>{dead=true;cancelAnimationFrame(raf);o.dispose();g.scene.traverse(x=>{x.geometry?.dispose();for(const q of [x.material].flat())if(q){for(const v of Object.values(q))v?.isTexture&&v.dispose();q.dispose()}});r.dispose();r.forceContextLoss()};
+    const bar=$('#clips'); bar.innerHTML=(files.length>1?files.map((f,i)=>`<button data-file="${i}" aria-pressed="${i==n}">${E(f[0])}</button>`).join(''):'')+g.animations.map((a,i)=>`<button data-clip="${i}" aria-pressed="false">Play ${E(a.name)}</button>`).join('');
+    bar.onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.file)return view(files,+x.dataset.file);const on=x.getAttribute('aria-pressed')=='true';mix.stopAllAction();for(const y of bar.querySelectorAll('[data-clip]'))y.setAttribute('aria-pressed',false);if(!on){mix.clipAction(g.animations[x.dataset.clip]).reset().play();x.setAttribute('aria-pressed',true)}};
+  }catch(e){console.error(e);if(st.isConnected)st.textContent='This model could not be shown in 3D. The file itself may still be fine in Blender.'}
+}
+let tt;function toast(t){const o=$('#toast');o.textContent=t;if(o.matches(':popover-open'))o.hidePopover();o.showPopover();clearTimeout(tt);tt=setTimeout(()=>o.hidePopover(),2600)}
+load().then(()=>{const h=decodeURIComponent(location.hash.slice(1));if(h)open(h)}).catch(()=>$('#count').textContent='The list could not be loaded. Check your connection and reload the page.');
+</script>
+</body>
+</html>
