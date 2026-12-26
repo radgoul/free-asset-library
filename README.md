@@ -1,6 +1,6 @@
 # Free asset library
 
-2,905 free 3D models, doll clothes, animations, sounds and pieces of game art. Free to download. Most of it is free for any use. Pieces by other makers keep their own rules and are credited, and each page says which licence applies.
+6,282 free 3D models, doll clothes, animations, sounds and pieces of game art, plus a catalog of NVIDIA's 3D models. Free to download. Press the heart on what you like and send the list to someone. Most of it is free for any use. Pieces by other makers keep their own rules and are credited, and each page says which licence applies.
 
 **Browse, search and spin the models:** https://radgoul.github.io/free-asset-library/
 
