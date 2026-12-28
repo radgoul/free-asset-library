@@ -135,7 +135,7 @@ dl{grid-template-columns:110px 1fr}#toast{bottom:84px}
   <select id="sort" aria-label="Sort by"><option value="best">Best match</option><option value="name">Name</option><option value="big">Biggest file</option><option value="tri">Most triangles</option><option value="light">Fewest triangles</option></select>
   <div id="chips" role="group" aria-label="Quick filters"></div>
   <button class="btn fav" id="mine" aria-pressed="false"></button>
-  <a class="btn" id="everything" href="https://github.com/radgoul/free-asset-library">Get everything</a>
+  <span id="everything" style="display:flex;gap:8px"><a class="btn" href="https://github.com/radgoul/free-asset-library">Files 1</a><a class="btn" href="https://github.com/radgoul/free-asset-library-2">Files 2</a></span>
 </header>
 <nav id="side" aria-label="Filters"></nav>
 <main id="main"><div id="shelves"></div><p id="count" role="status"></p><div id="favbar" hidden></div><div id="grid"></div></main>
@@ -149,7 +149,7 @@ dl{grid-template-columns:110px 1fr}#toast{bottom:84px}
 <div id="toast" popover="manual"></div>
 <script type="module">
 const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), N=n=>Number(n).toLocaleString('en');
-const BIG='https://github.com/radgoul/free-asset-library/releases/download/', KINDS=['3D model','Game art','Picture','Screenshot','Video','Music','Sound','Build'];
+const HOME=location.pathname.replace(/[^/]*$/,'').replace(/-\d+\/$/,'/').slice(0,-1), AT=a=>HOME+(a?.b>1?'-'+a.b:'')+'/', BIG='https://github.com/radgoul/free-asset-library/releases/download/', KINDS=['3D model','Game art','Picture','Screenshot','Video','Music','Sound','Build'];
 const PLURAL={'3D model':'3D models','Picture':'Pictures','Screenshot':'Screenshots','Video':'Videos','Sound':'Sounds','Build':'Builds'};
 const size=b=>b>1e9?(b/1e9).toFixed(1)+' GB':b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
 const metres=m=>m>=1?+m.toFixed(2)+' m':m>=.01?+(m*100).toFixed(1)+' cm':+(m*1000).toFixed(1)+' mm';
@@ -215,7 +215,7 @@ function line(a){
   if(a.kind=='3D model') return a.tri?N(a.tri)+' triangles'+(a.rig?', rigged':''):a.ext.join(', ')||a.slot||'3D model';
   return a.kind+', '+a.group;
 }
-function tile(a){return `<div class="cell"><button class="card" data-id="${E(a.id)}" title="${E(a.title)}"><span class="pic">${a.pic?`<img loading="lazy" decoding="async" alt="" src="pics/${encodeURIComponent(a.id)}.webp">`:'.'+E(a.ext[0])}</span><span class="cap"><b>${E(a.title)}</b><small>${E(line(a))}</small></span></button><button class="heart" data-fav="${E(a.id)}" aria-pressed="${favs.has(a.id)}" aria-label="Favorite ${E(a.title)}" title="Favorite">${HEART}</button></div>`}
+function tile(a){return `<div class="cell"><button class="card" data-id="${E(a.id)}" title="${E(a.title)}"><span class="pic">${a.pic?`<img loading="lazy" decoding="async" alt="" src="${AT(a)}pics/${encodeURIComponent(a.id)}.webp">`:'.'+E(a.ext[0])}</span><span class="cap"><b>${E(a.title)}</b><small>${E(line(a))}</small></span></button><button class="heart" data-fav="${E(a.id)}" aria-pressed="${favs.has(a.id)}" aria-label="Favorite ${E(a.title)}" title="Favorite">${HEART}</button></div>`}
 function more(){
   const part=hits.slice(shown,shown+90); shown+=part.length;
   $('#grid').insertAdjacentHTML('beforeend',part.map(tile).join(''));
@@ -239,6 +239,14 @@ $('#shelves').onclick=e=>{const b=e.target.closest('.shelf>button');if(b){pick(b
 const sheet=$('#sheet'); function shutSheet(){if(sheet.open)sheet.close()}
 sheet.addEventListener('close',()=>drop('sheet')); sheet.onclick=e=>{if(e.target==sheet)shutSheet()}; $('#down').onclick=shutSheet;
 $('#tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.tab;if(t=='sheet'){layer('sheet',shutSheet);sheet.showModal();sheet.scrollTop=0}if(t=='mine')F.fav=='mine'?scrollTo({top:0,behavior:'smooth'}):show('mine');if(t=='home'){if(busy()){homeY=0;reset()}else scrollTo({top:0,behavior:'smooth'})}$('header').classList.remove('away')};
+/*
+⠀  ⠀⣠⠶⠾⠟⠃⠀⠀⠀⠀⠀⠀⠈⠙⠳⣆
+    ⣤ ⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⢠ ⣶⣶
+⠘⠁ ⢶⢾⣯⣍⡁⠀⠀⠀⠀  ⢰ ⣨⣿⢸⠄
+⣠⢾ ⣾⣿⣿⣷⠀⠀⠀⠀     ⢠ ⣿⡿⡎
+⠃⢹ ⢿⣿⡟⣹⠀⠀⠀     ⠀⠘ ⣉⣑⠁
+  ⠀⠙ ⣤⠔⠋
+*/
 function layout(){const on=phone.matches,x=$('#everything')||$('#scan');if(on){sheet.append($('#side'),x);history.scrollRestoration='manual'}else{shutSheet();$('#main').before($('#side'));$('header').append(x)}$('header').classList.remove('away')}
 layout();phone.addEventListener('change',()=>{layout();if(all.length)draw()});if(!phone.matches)$('#q').focus();
 $('#side').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=pick(b);if(phone.matches){draw();return shutSheet()}const y=$('#side').scrollTop;draw();$('#side').scrollTop=y;[...$('#side').querySelectorAll('button')].find(x=>x.dataset.f==f&&x.dataset.v==b.dataset.v)?.focus()};
@@ -272,10 +280,10 @@ function model(d,lite){
 }
 function small(d){const p=[size(d.bytes)];if(d.triangles)p.push(N(d.triangles)+' triangles');if(d.w)p.push(`${d.w} x ${d.h}`+(d.frames>1?`, ${d.frames} frames`:'')+(d.see_through?', see-through':''));if(d.seconds)p.push(secs(d.seconds));if(d.rate)p.push(`${N(d.rate)} Hz, ${d.channels==2?'stereo':'mono'}`);if(d.problem)p.push('could not be read: '+d.problem);return p.join(' · ')}
 async function open(id){
-  const r=await fetch('info/'+encodeURIComponent(id)+'.json'); if(!r.ok) return toast('That asset is no longer in the list');
-  const a=cur=await r.json(), D=a.detail, url=i=>D[i].path.startsWith('release:')?BIG+D[i].path.slice(8).split('/').map(encodeURIComponent).join('/'):D[i].path.split('/').map(encodeURIComponent).join('/'), at=re=>D.findIndex(d=>re.test(d.path)), m=D.findIndex(d=>M3.test(d.in||d.path)), live=D.map((d,i)=>i).filter(i=>/\.(glb|vrm)$/i.test(D[i].path)&&!D[i].path.startsWith('release:'));
-  const lite=all.find(x=>x.id==id), vid=at(/\.(mp4|webm|mov|mkv)$/i), pic=at(/\.(gif)$/i)>=0?at(/\.gif$/i):at(/\.(png|jpe?g|webp)$/i), snd=D.map((d,i)=>i).filter(i=>/\.(wav|mp3|ogg|flac)$/i.test(D[i].path));
-  let stage=vid>=0?`<video controls preload="metadata" src="${url(vid)}"></video>`:a.kind!='3D model'&&pic>=0?`<img alt="${E(a.title)}" src="${url(pic)}">`:lite?.pic?`<img alt="${E(a.title)}" src="pics/${encodeURIComponent(id)}.webp">`:snd.length?'':'No preview';
+  const lite=all.find(x=>x.id==id), r=await fetch(AT(lite)+'info/'+encodeURIComponent(id)+'.json'); if(!r.ok) return toast('That asset is no longer in the list');
+  const a=cur=await r.json(), D=a.detail, url=i=>D[i].path.startsWith('release:')?BIG+D[i].path.slice(8).split('/').map(encodeURIComponent).join('/'):AT(lite)+D[i].path.split('/').map(encodeURIComponent).join('/'), at=re=>D.findIndex(d=>re.test(d.path)), m=D.findIndex(d=>M3.test(d.in||d.path)), live=D.map((d,i)=>i).filter(i=>/\.(glb|vrm)$/i.test(D[i].path)&&!D[i].path.startsWith('release:'));
+  const vid=at(/\.(mp4|webm|mov|mkv)$/i), pic=at(/\.(gif)$/i)>=0?at(/\.gif$/i):at(/\.(png|jpe?g|webp)$/i), snd=D.map((d,i)=>i).filter(i=>/\.(wav|mp3|ogg|flac)$/i.test(D[i].path));
+  let stage=vid>=0?`<video controls preload="metadata" src="${url(vid)}"></video>`:a.kind!='3D model'&&pic>=0?`<img alt="${E(a.title)}" src="${url(pic)}">`:lite?.pic?`<img alt="${E(a.title)}" src="${AT(lite)}pics/${encodeURIComponent(id)}.webp">`:snd.length?'':'No preview';
   if(live.length) stage+=`<button class="btn main" id="spin">View in 3D</button>`;
   const others=D.map((d,i)=>i).filter(i=>i!=m&&M3.test(D[i].path)&&D[i].triangles);
   box.innerHTML=`<div class="top"><div><h2 id="ttl">${E(a.title)}</h2><p>${E(a.kind)} · ${E(a.group)}</p></div><button class="btn fav" style="margin-left:auto" data-fav="${E(a.id)}" aria-pressed="false">${HEART}<span></span></button><button class="btn" id="shut">Close</button></div><div class="in">
